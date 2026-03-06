@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration Form - Two Pages</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    form {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 100%;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="date"],
+    textarea,
+    select,
+    input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    input[type="submit"],
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      width: 100%;
+    }
+    input[type="submit"]:hover,
+    button:hover {
+      background-color: #45a049;
+    }
+    label {
+      font-weight: bold;
+    }
+    .page {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<form id="regForm" action="#" method="post" enctype="multipart/form-data">
+  <h2>Student Registration Form</h2>
+
+  <!-- Page 1: Name and USN -->
+  <div class="page" id="page1">
+    <label>First Name:</label>
+    <input type="text" name="firstname" placeholder="Enter First Name" required>
+
+    <label>Last Name:</label>
+    <input type="text" name="lastname" placeholder="Enter Last Name" required>
+
+    <label>USN:</label>
+    <input type="text" name="usn" placeholder="Enter your USN" pattern="[0-9A-Z]{10}" title="Enter valid USN" required>
+
+    <button type="button" onclick="nextPage()">Next</button>
+  </div>
+
+  <!-- Page 2: Other details -->
+  <div class="page" id="page2">
+    <label>Student Photo:</label>
+    <input type="file" name="photo" accept="image/*">
+
+    <label>Student Address:</label>
+    <textarea name="address" rows="4" placeholder="Enter your address"></textarea>
+
+    <label>Email:</label>
+    <input type="email" name="email" placeholder="Enter your email" required>
+
+    <label>Password:</label>
+    <input type="password" name="password" placeholder="Enter password" required>
+
+    <label>Date of Birth:</label>
+    <input type="date" name="dob" required>
+
+    <label>Gender:</label><br>
+    <label><input type="radio" name="gender" value="Male" required> Male</label>
+    <label><input type="radio" name="gender" value="Female"> Female</label><br><br>
+
+    <label>Phone Number:</label>
+    <input type="tel" name="phone" placeholder="Enter your phone number">
+
+    <label>Year of Student:</label>
+    <select name="year" required>
+      <option value="">Select Year</option>
+      <option value="1">1st Year</option>
+      <option value="2">2nd Year</option>
+      <option value="3">3rd Year</option>
+      <option value="4">4th Year</option>
+    </select>
+
+    <label>Semester:</label>
+    <select name="semester" required>
+      <option value="">Select Semester</option>
+      <option value="1">Semester 1</option>
+      <option value="2">Semester 2</option>
+      <option value="3">Semester 3</option>
+      <option value="4">Semester 4</option>
+      <option value="5">Semester 5</option>
+      <option value="6">Semester 6</option>
+      <option value="7">Semester 7</option>
+      <option value="8">Semester 8</option>
+    </select>
+
+    <label>Branch:</label>
+    <select name="branch" required>
+      <option value="">Select Branch</option>
+      <option value="CSE">Computer Science Engineering</option>
+      <option value="ECE">Electronics and Communication Engineering</option>
+      <option value="EEE">Electrical and Electronics Engineering</option>
+      <option value="ME">Mechanical Engineering</option>
+      <option value="CE">Civil Engineering</option>
+      <option value="IT">Information Technology</option>
+    </select>
+
+    <button type="button" onclick="prevPage()">Previous</button>
+    <input type="submit" value="Register">
+  </div>
+
+</form>
+
+<script>
+  let currentPage = 0;
+  const pages = document.getElementsByClassName("page");
+
+  function showPage(n) {
+    for (let i = 0; i < pages.length; i++) {
+      pages[i].style.display = "none";
+    }
+    pages[n].style.display = "block";
+  }
+
+  function nextPage() {
+    const inputs = pages[currentPage].querySelectorAll("input, select, textarea");
+    for (let i = 0; i < inputs.length; i++) {
+      if (!inputs[i].checkValidity()) {
+        inputs[i].reportValidity();
+        return;
+      }
+    }
+    currentPage++;
+    showPage(currentPage);
+  }
+
+  function prevPage() {
+    currentPage--;
+    showPage(currentPage);
+  }
+
+  // Show first page initially
+  showPage(currentPage);
+</script>
+
+</body>
+</html>
